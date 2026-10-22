@@ -29,7 +29,7 @@ hl.env("XDG_MENU_PREFIX", "lxde-") -- Set XDG association to match with lxde- op
 -------------------------
 ---- [2/7] AUTOSTART ----
 -------------------------
-hl.on("hyprland.start", function ()
+hl.on("hyprland.start", function()
     hl.exec_cmd("waybar & hyprpaper & hypridle & hyprshot & hyprsunset & hyprlock")
     hl.exec_cmd("swaync") -- Notification Daemon
     hl.exec_cmd("wl-paste --watch cliphist store") -- Save Wayland clipboard entries to cliphist
@@ -39,8 +39,6 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("sleep 5; brave", { workspace = "7 silent" })
     hl.exec_cmd("sleep 5; spotify", { workspace = "9 silent" })
 end)
-
-
 
 ------------------------
 ---- [3/7] MONITORS ----
@@ -55,53 +53,53 @@ local internship_monitor_2 = "LG Electronics IPS235 Serial Number";
 
 -- Laptop
 hl.monitor({
-    output   = "desc:" .. laptop_monitor,
-    mode     = "2560x1600@165.01900",
+    output = "desc:" .. laptop_monitor,
+    mode = "2560x1600@165.01900",
     position = "0x1440",
-    scale    = "1.25",
-    cm       = "srgb",
+    scale = "1.25",
+    cm = "srgb",
     bitdepth = 8
 })
 
 -- Home monitors --
 -- LG - Home
 hl.monitor({
-    output   = "desc:" .. home_monitor_1,
-    mode     = "2560x1440@143.93300",
+    output = "desc:" .. home_monitor_1,
+    mode = "2560x1440@143.93300",
     position = "0x0",
-    scale    = "1",
-    cm       = "srgb",
+    scale = "1",
+    cm = "srgb",
     bitdepth = 8
 })
 -- Iiyama - Home
 hl.monitor({
-    output    = "desc:" .. home_monitor_2,
-    mode      = "1920x1080@60.00000",
-    position  = "2560x0",
-    scale     = "1",
-    cm        = "srgb",
-    bitdepth  = 8,
+    output = "desc:" .. home_monitor_2,
+    mode = "1920x1080@60.00000",
+    position = "2560x0",
+    scale = "1",
+    cm = "srgb",
+    bitdepth = 8,
     transform = 3 -- counterclockwise, right is up, left is down
 })
 
 -- Internship monitors --
 -- Lenovo - Internship
 hl.monitor({
-    output   = "desc:" .. internship_monitor_1,
-    mode     = "2560x1440@59.95",
+    output = "desc:" .. internship_monitor_1,
+    mode = "2560x1440@59.95",
     position = "2048x1440",
-    scale    = "1",
-    cm       = "srgb",
+    scale = "1",
+    cm = "srgb",
     bitdepth = 8
 })
 -- LG - Internship
 hl.monitor({
-    output    = "desc:" .. internship_monitor_2,
-    mode      = "1920x1080@60.00",
-    position  = "4608x1440",
-    scale     = "1",
-    cm        = "srgb",
-    bitdepth  = 8,
+    output = "desc:" .. internship_monitor_2,
+    mode = "1920x1080@60.00",
+    position = "4608x1440",
+    scale = "1",
+    cm = "srgb",
+    bitdepth = 8,
     transform = 3 -- Right is up, Left is down
 })
 
@@ -143,35 +141,42 @@ end
 
 -- Select which workspaces to add based on setup location
 hl.on("monitor.added", function(monitor)
-    if monitor.description:find(home_monitor_1, 1, true) or
-            monitor.description:find(home_monitor_2, 1, true) then
+    if monitor.description:find(home_monitor_1, 1, true) or monitor.description:find(home_monitor_2, 1, true) then
         apply_home_workspaces()
-    elseif monitor.description:find(internship_monitor_1, 1, true) or
-            monitor.description:find(internship_monitor_2, 1, true) then
+    elseif monitor.description:find(internship_monitor_1, 1, true) or monitor.description:find(internship_monitor_2, 1, true) then
         apply_internship_workspaces()
     end
 end)
-
 
 hl.window_rule({ name = "rounded-floating", match = { float = true }, rounding = 16 }) -- apply rounding to floating
 hl.window_rule({ name = "rounded-pseudo", match = { tag = "pseudo" }, rounding = 16 }) -- apply rounding to pseudo tagged
 
 hl.window_rule({ match = { class = "blender" }, float = true, size = { 1600, 1000 } })
 hl.window_rule({ match = { class = "anki" }, size = { 800, 600 } })
-hl.window_rule({ match = { class = "dolphin" }, float = true, size = { 800, 600 } })
+hl.window_rule({ match = { class = "org.kde.dolphin" }, float = true, size = { 1600, 1000 } })
+hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, float = true, size = { 1600, 1000 } })
 
+hl.window_rule({ name = "float-btop", match = { class = "shortcut.btop" }, float = true, center = true })
 
+local suppressMaximizeRule = hl.window_rule({
+    -- Ignore maximize requests from all apps. You'll probably like this.
+    name = "suppress-maximize-events",
+    match = { class = ".*" },
+
+    suppress_event = "maximize"
+})
+suppressMaximizeRule:set_enabled(false)
 
 --------------------------
 ---- [5/7] APPEARANCE ----
 --------------------------
 hl.config({
     general = {
-        gaps_in  = 0,
+        gaps_in = 0,
         gaps_out = 0,
         border_size = 1,
         col = {
-            active_border   = "rgba(505050ff)",
+            active_border = "rgba(505050ff)",
             inactive_border = "rgba(202020ff)"
         },
 
@@ -179,14 +184,14 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 0,
+        rounding = 0,
         rounding_power = 2,
 
         blur = {
-            enabled   = true,
-            size      = 1,
-            passes    = 1,
-            noise     = 0.025
+            enabled = true,
+            size = 1,
+            passes = 1,
+            noise = 0.025
         },
 
         glow = {
@@ -202,32 +207,32 @@ hl.config({
     }
 })
 
-hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1} } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1} } })
-hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}    } })
-hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1} } })
-hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}  } })
+hl.curve("easeOutQuint", { type = "bezier", points = { { 0.23, 1 }, { 0.32, 1 } } })
+hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
+hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
+hl.curve("almostLinear", { type = "bezier", points = { { 0.5, 0.5 }, { 0.75, 1 } } })
+hl.curve("quick", { type = "bezier", points = { { 0.15, 0 }, { 0.1, 1 } } })
 
 -- No springiness (updated since 0.56)
 hl.curve("easy", { type = "spring", mass = 1, stiffness = 480, dampening = 40 })
 
-hl.animation({ leaf = "global",        enabled = true,  speed = 100,  bezier = "default" }) -- Default = 10
-hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
+hl.animation({ leaf = "global", enabled = true, speed = 100, bezier = "default" }) -- Default = 10
+hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windows", enabled = true, speed = 4.79, spring = "easy" })
+hl.animation({ leaf = "windowsIn", enabled = true, speed = 4.1, spring = "easy", style = "popin 87%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 1.49, bezier = "linear", style = "popin 87%" })
+hl.animation({ leaf = "fadeIn", enabled = true, speed = 1.73, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.46, bezier = "almostLinear" })
+hl.animation({ leaf = "fade", enabled = true, speed = 3.03, bezier = "quick" })
+hl.animation({ leaf = "layers", enabled = true, speed = 3.81, bezier = "easeOutQuint" })
+hl.animation({ leaf = "layersIn", enabled = true, speed = 4, bezier = "easeOutQuint", style = "fade" })
+hl.animation({ leaf = "layersOut", enabled = true, speed = 1.5, bezier = "linear", style = "fade" })
+hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
 
 hl.config({
     xwayland = {
@@ -244,22 +249,20 @@ hl.config({
     },
     misc = {
         force_default_wallpaper = 0,
-        disable_hyprland_logo   = true
+        disable_hyprland_logo = true
     }
 })
-
-
 
 ---------------------
 ---- [6/7] INPUT ----
 ---------------------
 hl.config({
     input = {
-        kb_layout  = "us",
+        kb_layout = "us",
         kb_variant = "",
-        kb_model   = "",
+        kb_model = "",
         kb_options = "",
-        kb_rules   = "",
+        kb_rules = "",
 
         numlock_by_default = true,
 
@@ -280,12 +283,10 @@ hl.gesture({
 })
 
 hl.device({
-    name      = "wacom-intuos-s-pen",
-    output    = "current",
+    name = "wacom-intuos-s-pen",
+    output = "current",
     transform = 0
 })
-
-
 
 ---------------------------
 ---- [7/7] KEYBINDINGS ----
@@ -308,8 +309,8 @@ hl.bind(super .. " + Y", hl.dsp.exec_cmd("spotify"))
 -- --------------------------------------------- --
 -- Media Controls (Quickbind)
 hl.bind(super .. " + A", hl.dsp.exec_cmd("playerctl play-pause")) -- 2 entries, this one is for 8BitDo controller support, other is "XF86AudioPause"
-hl.bind(super .. " + SHIFT + A",  hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind(super .. " + CTRL + A",  hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind(super .. " + SHIFT + A", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+hl.bind(super .. " + CTRL + A", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
 -- Screenshot (Quickbind)
 hl.bind(super .. " + S", hl.dsp.exec_cmd("hyprshot -m output -o $HOME/images/screenshots/$(date +%Y-%m)")) -- 2 entries, other is 'PRINT'
@@ -344,24 +345,24 @@ hl.bind(super .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist wipe")) -- Wipe cliph
 hl.bind(super .. " + B", hl.dsp.exec_cmd("pkill -USR1 waybar")) -- Toggle Waybar
 hl.bind(super .. " + SHIFT + B", hl.dsp.exec_cmd("pkill -USR2 waybar; pkill hyprpaper; hyprpaper &")) -- Reload Waybar & Hyprpaper
 
-hl.bind(super .. " + N", hl.dsp.exec_cmd("rofimoji -s neutral --max-recent 0"))
+hl.bind(super .. " + N", hl.dsp.exec_cmd("rofimoji -s neutral --max-recent 0 -a type"))
 
 
 -- -------------------------------------------------------- --
 -- Right side: Number row, Right hand & Numpad | Workspaces --
 -- -------------------------------------------------------- --
 local workspaces = {
-    { "1", "M",      "code:87" },
-    { "2", "COMMA",  "code:88" },
+    { "1", "M", "code:87" },
+    { "2", "COMMA", "code:88" },
     { "3", "PERIOD", "code:89" },
 
-    { "4", "J",      "code:83" },
-    { "5", "K",      "code:84" },
-    { "6", "L",      "code:85" },
+    { "4", "J", "code:83" },
+    { "5", "K", "code:84" },
+    { "6", "L", "code:85" },
 
-    { "7", "U",      "code:79" },
-    { "8", "I",      "code:80" },
-    { "9", "O",      "code:81" },
+    { "7", "U", "code:79" },
+    { "8", "I", "code:80" },
+    { "9", "O", "code:81" },
 }
 
 -- ws       = outer loop index, starts at 1 (Lua default)
@@ -369,7 +370,7 @@ local workspaces = {
 -- key      = current string value in keyGroup
 for ws, keyGroup in ipairs(workspaces) do
     for _, key in ipairs(keyGroup) do
-        hl.bind(super .. " + " .. key,         hl.dsp.focus({ workspace = ws }))
+        hl.bind(super .. " + " .. key, hl.dsp.focus({ workspace = ws }))
         hl.bind(super .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = ws }))
     end
 end
@@ -394,6 +395,7 @@ hl.bind(super .. " + BACKSLASH", hl.dsp.exec_cmd("onlyoffice-desktopeditors $HOM
 hl.bind(super .. " + ESCAPE", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(super .. " + SUPER_L", hl.dsp.exec_cmd("pkill rofi || rofi -show drun -show-icons"), { release = true }) -- open on first, closes on second
 hl.bind(super .. " + SPACE", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/pinnedMenu.sh"))
+hl.bind(super .. " + TAB", hl.dsp.exec_cmd("ghostty --class=shortcut.btop -e btop"))
 
 -- Screenshot (dedicated keyboard PrtSc)
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output -o $HOME/images/screenshots/$(date +%Y-%m)")) -- 2 entries, other is 'mainmod .. " + S"'
@@ -401,30 +403,30 @@ hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region -o $HOME/images/scr
 hl.bind("CTRL + PRINT", hl.dsp.exec_cmd("hyprshot -m window -o $HOME/images/screenshots/$(date +%Y-%m)")) -- 2 entries, other is 'mainmod .. " + CTRL + S"'
 
 -- Move focus
-hl.bind(super .. " + left",  hl.dsp.focus({ direction = "left" }))
+hl.bind(super .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(super .. " + right", hl.dsp.focus({ direction = "right" }))
-hl.bind(super .. " + up",    hl.dsp.focus({ direction = "up" }))
-hl.bind(super .. " + down",  hl.dsp.focus({ direction = "down" }))
+hl.bind(super .. " + up", hl.dsp.focus({ direction = "up" }))
+hl.bind(super .. " + down", hl.dsp.focus({ direction = "down" }))
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(super .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(super .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(super .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
-hl.bind(super .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
+hl.bind(super .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(super .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true, repeating = true })
 
-hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown",hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
 -- Requires playerctl
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true }) -- 2 entries, other is 'mainmod .. " + A"'
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true }) -- 2 entries, other is 'mainmod .. " + A"'
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true }) -- 2 entries, other is 'mainmod .. " + A"'
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })

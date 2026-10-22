@@ -18,4 +18,5 @@ if [ -z "$SSH_AUTH_SOCK" ] ; then
     #ssh-add ~/.ssh/SV-VPS
 fi
 
+xrandr --output HDMI-A-1 --primary
 numlockx on

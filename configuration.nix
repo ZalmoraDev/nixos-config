@@ -14,6 +14,12 @@ in
 
   ######################################################################################################################
   # region NixOS config
+  # nix-channel --add https://channels.nixos.org/nixos-26.05 nixos            CURRENT CHANNEL
+  # nix-channel --add https://channels.nixos.org/nixos-26.05-small nixos      -
+
+  # nix-channel --add https://channels.nixos.org/nixos-unstable nixos         -
+  # nix-channel --add https://channels.nixos.org/nixos-unstable-small nixos   -
+
   system.stateVersion = "26.05"; # Do NOT change this value
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -22,7 +28,7 @@ in
 
   # Home manager
   home-manager = {
-    users.sv = import ./dotfiles.nix;
+    users.sv = import ./home.nix;
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "nixos-backup";
@@ -35,7 +41,7 @@ in
   ######################################################################################################################
   # region systemdboot, sddm & hyprland
   boot = {
-    # second LUKS drive, this isn't generated in hardware-configuration.nix SO IT MUST BE DESCRIBED HERE
+    # second LUKS drive, this ISN'T generated in hardware-configuration.nix SO IT MUST BE DESCRIBED HERE
     initrd.luks.devices.cryptdata2.device = "/dev/disk/by-uuid/978907d3-46fb-4e12-a36a-b6f34b7d85e6";
 
     loader = {
@@ -49,6 +55,10 @@ in
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
+
+    # Required for custom 'silent' theme
+    package = pkgs.kdePackages.sddm;
+    extraPackages = with pkgs.kdePackages; [ qtsvg qtvirtualkeyboard qtmultimedia ];
   };
 
   # Configure keymap in X11
@@ -212,6 +222,7 @@ in
 
     libreoffice                           # 2026-09-08 | Office application suite
     lshw                                  # 2026-09-08 | list hardware info, lsusb & lspci
+    lutris                                # 2026-10-16 | 
     lxmenu-data                           # 2026-10-04 | lxde data, needed for mimeapps associations (few KB, menu XML + directory files)
 
     ###########################################################################
@@ -223,7 +234,6 @@ in
     obsidian                              # 2026-09-08 | Note taking app
     obs-studio                            # 2026-09-08 | Screenrecording
     openai-whisper                        # 2026-09-08 | Speach-to-Text
-    opencode                              # 2026-09-08 | Open-source ai agent
     openssl                               # 2026-09-24 | Secure communications and random hex generation
 
     pavucontrol                           # 2026-09-08 | PulseAudio volume control
@@ -232,7 +242,9 @@ in
     pipewire                              # 2026-09-24 | Linux audio
     playerctl                             # 2026-09-08 | Used by hyprland to control MPRIS-enabled media (spotify pause/resume)
     pnpm                                  # 2026-09-24 | parallel npm
+    prismlauncher                         # 2026-10-15 | launcher for Minecraft
     proton-vpn-cli                        # 2026-09-08 | VPN client
+    #protontricks                          # 2026-10-15 | wrapper for running Winetricks commands for Proton-enabled games
     #pureref                               # 2026-09-08 | imageboard for art references
     python3                               # 2026-09-08 | Python interpreter
 
@@ -257,13 +269,16 @@ in
     usbutils                              # 2026-09-08 | lspci command for PCIe devices
 
     virtualbox                            # 2026-09-08 | VM management tool
+    vim                                   # 2026-10-16 | Text editor
     vlc                                   # 2026-09-08 | VLC media player
 
     waybar                                # 2026-09-08 | Wayland taskbar
+    wine                                  # 2026-10-15 | Windows API on top of X, OpenGL, and Unix
     wl-clipboard                          # 2026-09-08 | Command-line copy/paste util (used by scripts, like whisper STT)
     wshowkeys                             # 2026-09-08 | Keyboard input UI display
 
     xnconvert                             # 2026-09-08 | Bulk image converter
+    xrandr                                # 2026-10-22 | CLI to edit x11 behavior (meant for xwayland)
 
     #zen                                   # 2026-09-08 | Privacy centric firefox-based webbrowser # DOESN'T WORK
   ];
@@ -274,6 +289,7 @@ in
     fontconfig.defaultFonts = {
       sansSerif = [ "Noto Sans" ];
       monospace = [ "JetBrainsMono Nerd Font" ];
+      emoji = [ "Noto Color Emoji" ];
     };
 
     packages = with pkgs; [
@@ -281,6 +297,7 @@ in
       noto-fonts-color-emoji
       noto-fonts
       font-awesome
+      liberation_ttf
     ];
   };
 
