@@ -148,7 +148,13 @@ window#waybar {
 #custom-power {
     font-size: 22px;
     color: #a9a9a9;
-    margin-left: -2px;
+    padding-left: 2px;
+    padding-right: 10px;
+    margin-right: 2px;
+}
+
+#custom-power:hover {
+    background: rgba(255, 225, 255, 0.3);
 }
 
 #mpris {

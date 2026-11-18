@@ -34,10 +34,10 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaync") -- Notification Daemon
     hl.exec_cmd("wl-paste --watch cliphist store") -- Save Wayland clipboard entries to cliphist
 
-    hl.exec_cmd("sleep 5; anki", { workspace = "4 silent" })
+    hl.exec_cmd("sleep 2; anki", { workspace = "4 silent" })
 
-    hl.exec_cmd("sleep 5; brave", { workspace = "7 silent" })
-    hl.exec_cmd("sleep 5; spotify", { workspace = "9 silent" })
+    hl.exec_cmd("sleep 2; brave", { workspace = "7 silent" })
+    hl.exec_cmd("sleep 2; spotify", { workspace = "9 silent" })
 end)
 
 ------------------------
@@ -55,10 +55,8 @@ local internship_monitor_2 = "LG Electronics IPS235 Serial Number";
 hl.monitor({
     output = "desc:" .. laptop_monitor,
     mode = "2560x1600@165.01900",
-    position = "0x1440",
-    scale = "1.25",
-    cm = "srgb",
-    bitdepth = 8
+    position = "0x0",
+    scale = "1.25"
 })
 
 -- Home monitors --
@@ -66,19 +64,15 @@ hl.monitor({
 hl.monitor({
     output = "desc:" .. home_monitor_1,
     mode = "2560x1440@143.93300",
-    position = "0x0",
-    scale = "1",
-    cm = "srgb",
-    bitdepth = 8
+    position = "2048x0",
+    scale = "1"
 })
 -- Iiyama - Home
 hl.monitor({
     output = "desc:" .. home_monitor_2,
     mode = "1920x1080@60.00000",
-    position = "2560x0",
+    position = "4608x0",
     scale = "1",
-    cm = "srgb",
-    bitdepth = 8,
     transform = 3 -- counterclockwise, right is up, left is down
 })
 
@@ -87,19 +81,15 @@ hl.monitor({
 hl.monitor({
     output = "desc:" .. internship_monitor_1,
     mode = "2560x1440@59.95",
-    position = "2048x1440",
-    scale = "1",
-    cm = "srgb",
-    bitdepth = 8
+    position = "2048x0",
+    scale = "1"
 })
 -- LG - Internship
 hl.monitor({
     output = "desc:" .. internship_monitor_2,
     mode = "1920x1080@60.00",
-    position = "4608x1440",
+    position = "4608x0",
     scale = "1",
-    cm = "srgb",
-    bitdepth = 8,
     transform = 3 -- Right is up, Left is down
 })
 
@@ -114,8 +104,8 @@ hl.workspace_rule({ workspace = "2", monitor = "desc:" .. laptop_monitor, defaul
 hl.workspace_rule({ workspace = "3", monitor = "desc:" .. laptop_monitor, default = true })
 
 -- Home monitor setup
--- 1) Laptop  16:10 1440p Bottom, Landscape secondary 123
--- 2) LG      16:9  1440p Top,    Landscape PRIMARY   456
+-- 1) Laptop  16:10 1440p Left,   Landscape secondary 123
+-- 2) LG      16:9  1440p Center, Landscape PRIMARY   456
 -- 3) Iiyama  16:9  1080p Right,  Portrait  tertiary  789
 local function apply_home_workspaces()
     hl.workspace_rule({ workspace = "4", monitor = "desc:" .. home_monitor_1, default = true })
@@ -148,15 +138,17 @@ hl.on("monitor.added", function(monitor)
     end
 end)
 
+
 hl.window_rule({ name = "rounded-floating", match = { float = true }, rounding = 16 }) -- apply rounding to floating
 hl.window_rule({ name = "rounded-pseudo", match = { tag = "pseudo" }, rounding = 16 }) -- apply rounding to pseudo tagged
 
 hl.window_rule({ match = { class = "blender" }, float = true, size = { 1600, 1000 } })
 hl.window_rule({ match = { class = "anki" }, size = { 800, 600 } })
-hl.window_rule({ match = { class = "org.kde.dolphin" }, float = true, size = { 1600, 1000 } })
+--hl.window_rule({ match = { class = "org.kde.dolphin" }, float = true, size = { 1600, 1000 } })
 hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, float = true, size = { 1600, 1000 } })
 
-hl.window_rule({ name = "float-btop", match = { class = "shortcut.btop" }, float = true, center = true })
+hl.window_rule({ name = "float-btop", match = { class = "shortcut.btop" }, float = true, center = true, size = { 1600, 1000 } })
+
 
 local suppressMaximizeRule = hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.
@@ -308,9 +300,7 @@ hl.bind(super .. " + Y", hl.dsp.exec_cmd("spotify"))
 -- Home row | OS behavior, Window behavior & STT --
 -- --------------------------------------------- --
 -- Media Controls (Quickbind)
-hl.bind(super .. " + A", hl.dsp.exec_cmd("playerctl play-pause")) -- 2 entries, this one is for 8BitDo controller support, other is "XF86AudioPause"
-hl.bind(super .. " + SHIFT + A", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind(super .. " + CTRL + A", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+hl.bind(super .. " + A", hl.dsp.exec_cmd(""))
 
 -- Screenshot (Quickbind)
 hl.bind(super .. " + S", hl.dsp.exec_cmd("hyprshot -m output -o $HOME/images/screenshots/$(date +%Y-%m)")) -- 2 entries, other is 'PRINT'
@@ -343,7 +333,7 @@ hl.bind(super .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-c
 hl.bind(super .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist wipe")) -- Wipe cliphist
 
 hl.bind(super .. " + B", hl.dsp.exec_cmd("pkill -USR1 waybar")) -- Toggle Waybar
-hl.bind(super .. " + SHIFT + B", hl.dsp.exec_cmd("pkill -USR2 waybar; pkill hyprpaper; hyprpaper &")) -- Reload Waybar & Hyprpaper
+hl.bind(super .. " + SHIFT + B", hl.dsp.exec_cmd("pkill waybar; pkill hyprpaper; waybar & 2>&1 /dev/null; hyprpaper &")) -- Reload Waybar (-USR2 only works if already running) & Hyprpaper
 
 hl.bind(super .. " + N", hl.dsp.exec_cmd("rofimoji -s neutral --max-recent 0 -a type"))
 
@@ -380,7 +370,7 @@ end
 -- Rightmost | Common documents --
 -- ---------------------------- --
 hl.bind(super .. " + P", hl.dsp.exec_cmd("okular $HOME/documents/reading/lpic-1.pdf"))
-hl.bind(super .. " + EQUAL", hl.dsp.exec_cmd("okular -p 634  $HOME/documents/reading/lpic-1.pdf")) -- Review question answers
+hl.bind(super .. " + EQUAL", hl.dsp.exec_cmd("okular -p 634 $HOME/documents/reading/lpic-1.pdf")) -- Review question answers
 
 hl.bind(super .. " + SEMICOLON", hl.dsp.exec_cmd(""))
 hl.bind(super .. " + APOSTROPHE", hl.dsp.exec_cmd(""))
@@ -427,6 +417,6 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"
 
 -- Requires playerctl
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true }) -- 2 entries, other is 'mainmod .. " + A"'
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true }) -- 2 entries, other is 'mainmod .. " + A"'
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })

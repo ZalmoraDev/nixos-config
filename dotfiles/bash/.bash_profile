@@ -13,9 +13,13 @@ if [ -z "$SSH_AUTH_SOCK" ] ; then
     # ssh-add ~/.ssh/helios-github
 
     # TODO: temp, old Arch system keys
-    # ssh-add ~/.ssh/sv-gitlab
-    ssh-add ~/.ssh/sv-github
-    #ssh-add ~/.ssh/SV-VPS
+    ssh-add ~/.ssh/sv-helios-github-zalmoradev
+    ssh-add ~/.ssh/sv-helios-gitlab-zalmoradev
+    ssh-add ~/.ssh/sv-helios-codeberg-zalmoradev
+
+    ssh-add ~/.ssh/sv-helios-cs
+    ssh-add ~/.ssh/sv-helios-hetzner
+    ssh-add ~/.ssh/sv-helios-selene
 fi
 
 xrandr --output HDMI-A-1 --primary

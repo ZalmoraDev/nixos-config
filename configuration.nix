@@ -1,4 +1,4 @@
-########################################################################################################################
+#######################################################################################################################
 # region Imports
 { config, pkgs, ... }:
 let
@@ -12,13 +12,13 @@ in
       (import "${home-manager}/nixos")
     ];
 
-  ######################################################################################################################
+  #####################################################################################################################
   # region NixOS config
-  # nix-channel --add https://channels.nixos.org/nixos-26.05 nixos            CURRENT CHANNEL
-  # nix-channel --add https://channels.nixos.org/nixos-26.05-small nixos      -
+  # sudo nix-channel --add https://channels.nixos.org/nixos-26.05 nixos            CURRENT CHANNEL
+  # sudo nix-channel --add https://channels.nixos.org/nixos-26.05-small nixos      -
 
-  # nix-channel --add https://channels.nixos.org/nixos-unstable nixos         -
-  # nix-channel --add https://channels.nixos.org/nixos-unstable-small nixos   -
+  # sudo nix-channel --add https://channels.nixos.org/nixos-unstable nixos         -
+  # sudo nix-channel --add https://channels.nixos.org/nixos-unstable-small nixos   -
 
   system.stateVersion = "26.05"; # Do NOT change this value
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -38,7 +38,7 @@ in
   system.activationScripts.nixosConfigOwnership.text = "chown -R sv:users /etc/nixos; chmod -R g+rwx /etc/nixos";
 
 
-  ######################################################################################################################
+  #####################################################################################################################
   # region systemdboot, sddm & hyprland
   boot = {
     # second LUKS drive, this ISN'T generated in hardware-configuration.nix SO IT MUST BE DESCRIBED HERE
@@ -71,11 +71,35 @@ in
     # Correct displays for SDDM
     displayManager.setupCommands = ''
       ${pkgs.xorg.xrandr}/bin/xrandr \
-        --output eDP-1  --auto --primary --pos 0x1080 \
-        --output HDMI-1 --auto --above eDP-1 \
-        --output DP-1   --auto --right-of eDP-1
+        --output eDP-1  --mode 2560x1600 --rate 165.02 --scale 0.8x0.8 --pos 0x0 \
+        --output HDMI-1 --mode 2560x1440 --rate 143.93 --pos 2048x0 --primary \
+        --output DP-1   --mode 1920x1080 --rate 60 --rotate right --pos 4608x0
     '';
   };
+
+  # udev rules for flashing custom keyboard with Oryx firmware
+  services.udev.extraRules = ''
+    # Rules for Oryx web flashing and live training
+    KERNEL=="hidraw*", ATTRS{idVendor}=="16c0", MODE="0664", GROUP="plugdev"
+    KERNEL=="hidraw*", ATTRS{idVendor}=="3297", MODE="0664", GROUP="plugdev"
+
+    # Legacy rules for live training over webusb (not needed for firmware v21+)
+    SUBSYSTEM=="usb", ATTR{idVendor}=="3297", GROUP="plugdev"
+    SUBSYSTEM=="usb", ATTR{idVendor}=="3297", ATTR{idProduct}=="1969", GROUP="plugdev"
+    SUBSYSTEM=="usb", ATTR{idVendor}=="feed", ATTR{idProduct}=="1307", GROUP="plugdev"
+    SUBSYSTEM=="usb", ATTR{idVendor}=="feed", ATTR{idProduct}=="6060", GROUP="plugdev"
+
+    # Wally flashing rules for the Ergodox EZ
+    ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789B]?", ENV{ID_MM_DEVICE_IGNORE}="1"
+    ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789A]?", ENV{MTP_NO_PROBE}="1"
+    SUBSYSTEMS=="usb", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789ABCD]?", MODE:="0666"
+    KERNEL=="ttyACM*", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="04[789B]?", MODE:="0666"
+
+    # Keymapp / Wally flashing rules for the Moonlander and Planck EZ
+    SUBSYSTEMS=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="df11", MODE:="0666", SYMLINK+="stm32_dfu"
+    # Keymapp flashing rules for the Voyager
+    SUBSYSTEMS=="usb", ATTRS{idVendor}=="3297", MODE:="0666", SYMLINK+="ignition_dfu"
+    '';
 
   programs.uwsm.enable = true;
   programs.xwayland.enable = true;
@@ -86,7 +110,7 @@ in
   };
 
 
-  ######################################################################################################################
+  #####################################################################################################################
   # region GPU Support
   hardware = {
     graphics = {
@@ -111,17 +135,17 @@ in
   services.xserver.videoDrivers = ["nvidia"];
 
 
-  ######################################################################################################################
+  #####################################################################################################################
   # region User & System
   networking.hostName = "helios";
+  users.groups.plugdev = {};
   users.users."sv" = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "docker" ];
+    extraGroups = [ "wheel" "networkmanager" "docker" "plugdev" ];
     packages = with pkgs; [];
   };
 
-
-  ######################################################################################################################
+  #####################################################################################################################
   # region Enable networking & bluetooth
   networking.networkmanager.enable = true;
   hardware.bluetooth = {
@@ -154,12 +178,13 @@ in
   virtualisation.docker.enable = true; # Required to enable docker service
 
 
-  ######################################################################################################################
+  #####################################################################################################################
   # region Packages
   environment.systemPackages = with pkgs; [
     # ABCD
     alsa-utils                            # 2026-09-08 | provides `arecord` voice recording command, used by Whisper for STT
     anki                                  # 2026-09-08 | Flashcard Spaced-repetition
+    antigravity                           # 2026-10-30 | Agentic development platform from Google
     audacity                              # 2026-09-08 | simple audio recorder/editor
 
     bat                                   # 2026-09-10 | Improved cat
@@ -206,6 +231,7 @@ in
     jetbrains.phpstorm                    # 2026-09-08 | JetBrains IDE PHP
     jetbrains.rust-rover                  # 2026-10-04 | JetBrains IDE Rust
 
+    kdePackages.ark                       # 2026-10-03 | File archiver by KDE (extract options in Dolphin for .zip files)
     kdePackages.dolphin                   # 2026-09-08 | File manager
     kdePackages.ffmpegthumbs              # 2026-09-24 | Video thumbnails (mp4, mkv, webm...)
     kdePackages.filelight                 # 2026-09-08 | Disk use visualizer
@@ -222,22 +248,25 @@ in
 
     libreoffice                           # 2026-09-08 | Office application suite
     lshw                                  # 2026-09-08 | list hardware info, lsusb & lspci
-    lutris                                # 2026-10-16 | 
+    lutris                                # 2026-10-16 | Gaming platform for Ubisoft Connect games
     lxmenu-data                           # 2026-10-04 | lxde data, needed for mimeapps associations (few KB, menu XML + directory files)
 
     ###########################################################################
     # MNOP
+    nfs-utils                             # 2026-11-16 | Linux user-space NFS (Network File System) utilities
     nodejs                                # 2026-09-24 | JS execution outside of browser engines
     nomacs                                # 2026-09-08 | image viewer
+    nssTools                              # 2026-10-02 | CLI utils for Mozilla’s NSS crypto library (certutil, pk12util etc.)
     numlockx                              # 2026-09-18 | set numlock on by default
 
     obsidian                              # 2026-09-08 | Note taking app
     obs-studio                            # 2026-09-08 | Screenrecording
     openai-whisper                        # 2026-09-08 | Speach-to-Text
     openssl                               # 2026-09-24 | Secure communications and random hex generation
-
+    orca-slicer                           # 2026-11-10 | G-code generator for 3D printers (Anycubic Kobra X)
     pavucontrol                           # 2026-09-08 | PulseAudio volume control
     pciutils                              # 2026-09-08 | lsusb command for USB devices
+    php                                   # 2026-11-09 | HTML-embedded scripting language
     phpPackages.composer                  # 2026-10-04 | Dependency Manager for PHP
     pipewire                              # 2026-09-24 | Linux audio
     playerctl                             # 2026-09-08 | Used by hyprland to control MPRIS-enabled media (spotify pause/resume)
@@ -254,7 +283,6 @@ in
     rofimoji                              # 2026-09-08 | Rofi clipboard & emoji list
 
     scrcpy                                # 2026-09-08 | Display & Control Android Devices
-    sddm-astronaut                        # 2026-10-10 | SDDM theme
     spotify                               # 2026-09-08 | Music streaming client
     starship                              # 2026-09-08 | Prompt string replacer
     steam                                 # 2026-09-08 | PC Games
@@ -266,6 +294,7 @@ in
 
     ###########################################################################
     # UVWXYZ
+    unzip                                 # 2026-10-30 | Extraction utility for archives compressed in .zip format
     usbutils                              # 2026-09-08 | lspci command for PCIe devices
 
     virtualbox                            # 2026-09-08 | VM management tool
@@ -281,6 +310,7 @@ in
     xrandr                                # 2026-10-22 | CLI to edit x11 behavior (meant for xwayland)
 
     #zen                                   # 2026-09-08 | Privacy centric firefox-based webbrowser # DOESN'T WORK
+    zip                                   # 2026-10-30 | Compressor/archiver for creating and modifying zipfiles
   ];
 
   fonts = {

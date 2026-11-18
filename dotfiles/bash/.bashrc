@@ -44,6 +44,7 @@ alias gits='git status'
 alias gitf='git fame --cost hour -wMC --format svg --min 1 > docs/authors.svg'
 
 # docker / Laravel Sail
+alias dps='docker ps'
 alias docker-nuke='docker container prune -f; docker image prune -af; docker volume prune -f; docker network prune -f'
 alias dcu='docker compose up'
 alias dcd='docker compose down'
