@@ -3,6 +3,8 @@
 { config, pkgs, ... }:
 let
   home-manager = builtins.fetchTarball "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz";
+#  comfy-ui = builtins.fetchTarball "https://github.com/utensils/comfyui-nix/archive/main.tar.gz";
+  anycubic-slicer-next = (builtins.getFlake "path:/etc/nixos/modules/anycubic-slicer-next").packages.x86_64-linux.default;
 in
 {
   imports =
@@ -181,6 +183,9 @@ in
   #####################################################################################################################
   # region Packages
   environment.systemPackages = with pkgs; [
+    # Flake imports
+    anycubic-slicer-next                  # 2026-11-18 | Anycubic's OrcaSlicer fork (flake, FHS-wrapped .deb)
+
     # ABCD
     alsa-utils                            # 2026-09-08 | provides `arecord` voice recording command, used by Whisper for STT
     anki                                  # 2026-09-08 | Flashcard Spaced-repetition
@@ -198,6 +203,7 @@ in
     cliphist                              # 2026-09-08 | Clipboard history
     cmake                                 # 2026-09-08 | c/c++ build configuration system
     contrast                              # 2026-09-08 | WCAG color contrast testing tool
+#    comfy-ui
 
     davinci-resolve                       # 2026-09-08 | Video editor
     discord                               # 2026-09-08 | Degenerate gamer communication platform
@@ -263,7 +269,6 @@ in
     obs-studio                            # 2026-09-08 | Screenrecording
     openai-whisper                        # 2026-09-08 | Speach-to-Text
     openssl                               # 2026-09-24 | Secure communications and random hex generation
-    orca-slicer                           # 2026-11-10 | G-code generator for 3D printers (Anycubic Kobra X)
     pavucontrol                           # 2026-09-08 | PulseAudio volume control
     pciutils                              # 2026-09-08 | lsusb command for USB devices
     php                                   # 2026-11-09 | HTML-embedded scripting language

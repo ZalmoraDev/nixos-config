@@ -138,9 +138,9 @@ hl.on("monitor.added", function(monitor)
     end
 end)
 
-
 hl.window_rule({ name = "rounded-floating", match = { float = true }, rounding = 16 }) -- apply rounding to floating
 hl.window_rule({ name = "rounded-pseudo", match = { tag = "pseudo" }, rounding = 16 }) -- apply rounding to pseudo tagged
+
 
 hl.window_rule({ match = { class = "blender" }, float = true, size = { 1600, 1000 } })
 hl.window_rule({ match = { class = "anki" }, size = { 800, 600 } })
@@ -149,6 +149,7 @@ hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, float = true, size
 
 hl.window_rule({ name = "float-btop", match = { class = "shortcut.btop" }, float = true, center = true, size = { 1600, 1000 } })
 
+hl.window_rule({ match = { class = "AnycubicSlicerNext", float = true }, stay_focused = true })
 
 local suppressMaximizeRule = hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.
