@@ -41,7 +41,8 @@ sudo nixos-rebuild switch --flake .#helios
 │       ├── README.md
 │       ├── helios/
 │       │   ├── default.nix
-│       │   └── hardware-configuration.nix
+│       │   ├── hardware-configuration.nix
+│       │   └── packages.nix       # environment.systemPackages
 │       ├── hyperion/            
 │       └── ...   
 ├── modules/
