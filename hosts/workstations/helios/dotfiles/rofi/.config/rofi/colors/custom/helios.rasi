@@ -1,0 +1,16 @@
+/**
+ *
+ * Author : Stef Visser (ZalmoraDev)
+ * Github : @ZalmoraDev
+ * 
+ * Colors
+ **/
+
+* {
+    background:     #101010FF;
+    background-alt: #404040FF;
+    foreground:     #FFFFFFFF;
+    selected:       #FFFFFFFF;
+    active:         #98C379FF;
+    urgent:         #E06B74FF;
+}

@@ -216,6 +216,7 @@ in
 
     fastfetch                             # 2026-09-08 | Display system info
     file                                  # 2026-09-24 | Basic Linux util for file type identificaition
+    freecad                               # 2026-11-24 | General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler
 
     ghostty                               # 2026-09-08 | Terminal emulator (main)
     git                                   # 2026-09-08 | Version control system
@@ -228,7 +229,7 @@ in
     hyprpaper                             # 2026-09-08 | Hyprland wallpaper
     hyprpicker                            # 2026-10-09 | Hyprland colorpicker
     hyprshot                              # 2026-09-08 | Hyprland screenshots
-    hyprsunset                            # 2026-09-08 | Hyprland bluelight/brightness adjustment
+    hyprsunset                            # 2026-09-08 | Hyprland bluelight/brightness adjustmento
 
     ###########################################################################
     # IJKL
@@ -289,6 +290,7 @@ in
 
     scrcpy                                # 2026-09-08 | Display & Control Android Devices
     spotify                               # 2026-09-08 | Music streaming client
+    sqlite                                # 2026-11-25 | Christian RDBMS SQL database tool
     starship                              # 2026-09-08 | Prompt string replacer
     steam                                 # 2026-09-08 | PC Games
     swaynotificationcenter                # 2026-09-08 | Sway notification manager
