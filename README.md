@@ -56,7 +56,9 @@ sudo nixos-rebuild switch --flake .#helios
 └── README.md
 ```
 
-## [1/2] Dotfiles
+---
+
+## 👤 Config
 Dotfile structure based on **symlink farm manager [GNU Stow](https://www.gnu.org/software/stow/)**.<br>
 Watch [this video](https://youtu.be/NoFiYOqnC4o?si=IwDg7Sd0f2mg0v-r&t=480) to get a brief explanation on how to use `stow`.
 
@@ -69,5 +71,19 @@ stow -d config/home/sv -t ~ */                 # All package dirs
 stow -d config/home/sv -t ~ hypr waybar        # Selection based
 ```
 
-## [2/2] Packages
+---
+
+## 🧩 Modules
 WIP
+
+---
+
+## 🖥️ Hosts
+### Workstations
+#### Helios: Lenove Legion 5 Pro laptop
+- CPU: AMD Ryzen 7 5800H
+- GPU: Nvidia RTX 3070 Mobile
+
+#### Hyperion: ?
+- CPU: ?
+- GPU: ?
