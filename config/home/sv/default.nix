@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
 let
-  dotfiles = /etc/nixos/dotfiles;
+  dotfiles = ./.;
 in
 {
   home = {

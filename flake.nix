@@ -1,8 +1,13 @@
 # flake.nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, ... }@inputs:
@@ -12,18 +17,26 @@
       specialArgs = { inherit inputs; };
       modules = [
         path
-        ./modules
-        { nixpkgs.overlays = [ self.overlays.default ]; }
+        {
+          nixpkgs.overlays = [
+            (final: prev: {
+              unstable = import inputs.nixpkgs-unstable {
+                system = prev.stdenv.hostPlatform.system;
+                config = prev.config;
+              };
+            })
+          ];
+        }
       ];
     };
   in {
-    overlays.default = import ./overlays { inherit inputs; };
-
     nixosConfigurations = {
-      hetzner  = mkHost { path = ./hosts/servers/hetzner; };
-      helios   = mkHost { path = ./hosts/workstations/helios; };
-      hyperion = mkHost { path = ./hosts/workstations/hyperion; };
-      centos   = mkHost { path = ./hosts/vms/centos; };
+      helios = mkHost { path = ./hosts/workstations/helios; };
+
+      # Add these once each directory has a default.nix:
+      # hetzner  = mkHost { path = ./hosts/servers/hetzner-vps; };
+      # hyperion = mkHost { path = ./hosts/workstations/hyperion; };
+      # centos   = mkHost { path = ./hosts/vms/centos; };
     };
   };
 }

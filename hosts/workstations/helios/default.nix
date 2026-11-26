@@ -1,18 +1,22 @@
 #######################################################################################################################
 # region Imports
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 let
-  home-manager = builtins.fetchTarball "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz";
 #  comfy-ui = builtins.fetchTarball "https://github.com/utensils/comfyui-nix/archive/main.tar.gz";
-  anycubic-slicer-next = (builtins.getFlake "path:/etc/nixos/modules/anycubic-slicer-next").packages.x86_64-linux.default;
+  anycubic-slicer-next =
+    pkgs.unstable.callPackage ../../../modules/anycubic-slicer-next/package.nix {
+      version = "1:2.0.0.6";
+      srcPath = "pool/main/a/anycubicslicernext/AnycubicSlicerNext_linux-v2.0.0.6-20261030105113.deb";
+      srcHash = "sha256-/bE0pOEfrX55XI1CVSDOEwUyHMwL8TdaZRoVE/iFRng=";
+    };
 in
 {
   networking.hostName = "helios";
   imports =
     [
       ./hardware-configuration.nix
-      ./rootfiles.nix
-      (import "${home-manager}/nixos")
+      ../../../config/root
+      inputs.home-manager.nixosModules.home-manager
     ];
 
   #####################################################################################################################
@@ -31,7 +35,7 @@ in
 
   # Home manager
   home-manager = {
-    users.sv = import ./home.nix;
+    users.sv = import ../../../config/home/sv;
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "nixos-backup";
@@ -54,7 +58,7 @@ in
     };
   };
 
-  # configuration in dir ./rootfiles/
+  # configuration in ../../../config/root/
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
@@ -234,7 +238,7 @@ in
     ###########################################################################
     # IJKL
     jetbrains.webstorm                    # 2026-09-08 | JetBrains IDE Node
-    jetbrains.clion                       # 2026-09-08 | JetBrains IDE C/C++
+    #jetbrains.clion                       # 2026-09-08 | JetBrains IDE C/C++  temporarily removed due to dependencies on unmaintained components (security issue): https://github.com/NixOS/nixpkgs/issues/590447
     jetbrains.phpstorm                    # 2026-09-08 | JetBrains IDE PHP
     jetbrains.rust-rover                  # 2026-10-04 | JetBrains IDE Rust
 
