@@ -1,7 +1,7 @@
 [Default Applications]
 #
 application/pdf=okularApplication_pdf.desktop
-application/pur=PureRef-2.0.3_x64.Appimage.desktop
+application/x-pureref=pureref.desktop
 
 audio/mp3=vlc.desktop
 audio/wav=vlc.desktop

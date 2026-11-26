@@ -1,14 +1,17 @@
 { pkgs, ... }:
 let
+  _ = pkgs.unstable;
   anycubic-slicer-next =
-    pkgs.unstable.callPackage ../../../modules/anycubic-slicer-next/package.nix {
+    _.callPackage ../../../modules/anycubic-slicer-next/package.nix {
       version = "1:2.0.0.6";
       srcPath = "pool/main/a/anycubicslicernext/AnycubicSlicerNext_linux-v2.0.0.6-20261030105113.deb";
       srcHash = "sha256-/bE0pOEfrX55XI1CVSDOEwUyHMwL8TdaZRoVE/iFRng=";
     };
+
+  pureref = pkgs.callPackage ../../../modules/pureref/package.nix { };
 in
 {
-  fonts.packages = with pkgs; [
+  fonts.packages = with pkgs;[
     nerd-fonts.jetbrains-mono
     noto-fonts-color-emoji
     noto-fonts
@@ -16,19 +19,21 @@ in
     liberation_ttf
   ];
 
+  #####################################################################################################################
+  # region Stable Packages
   environment.systemPackages = with pkgs; [
-    # Flake imports
+    # External imports
     anycubic-slicer-next                  # 2026-11-18 | Anycubic's OrcaSlicer fork (flake, FHS-wrapped .deb)
+    pureref                               # 2026-11-26 | imageboard for art references (AppImage)
 
     # ABCD
-    alsa-utils                            # 2026-09-08 | provides `arecord` voice recording command, used by Whisper for STT
+    #alsa-utils                            # 2026-09-08 | provides `arecord` voice recording command, used by Whisper for STT
     anki                                  # 2026-09-08 | Flashcard Spaced-repetition
-    antigravity                           # 2026-10-30 | Agentic development platform from Google
     audacity                              # 2026-09-08 | simple audio recorder/editor
 
     bat                                   # 2026-09-10 | Improved cat
     blanket                               # 2026-09-08 | Whitenoise audio
-    blender                               # 2026-09-08 | 3D modeller
+    _.blender                             # 2026-09-08 | 3D modeller
     bluetui                               # 2026-09-08 | Bluetooth TUI
     brave                                 # 2026-09-08 | Privacy centric chromium-based webbrowser
     brightnessctl                         # 2026-09-08 | Used by hyprland to change laptop brightness
@@ -39,10 +44,10 @@ in
     contrast                              # 2026-09-08 | WCAG color contrast testing tool
 #    comfy-ui
 
-    davinci-resolve                       # 2026-09-08 | Video editor
+    _.davinci-resolve                       # 2026-09-08 | Video editor
     discord                               # 2026-09-08 | Degenerate gamer communication platform
     docker                                # 2026-09-08 | Container management tool
-    drawio                                # 2026-09-08 | ERD/UML diagram drawing
+    _.drawio                                # 2026-09-08 | ERD/UML diagram drawing
 
     ###########################################################################
     # EFGH
@@ -50,7 +55,7 @@ in
 
     fastfetch                             # 2026-09-08 | Display system info
     file                                  # 2026-09-24 | Basic Linux util for file type identificaition
-    freecad                               # 2026-11-24 | General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler
+    _.freecad                               # 2026-11-24 | General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler
 
     ghostty                               # 2026-09-08 | Terminal emulator (main)
     git                                   # 2026-09-08 | Version control system
@@ -67,10 +72,10 @@ in
 
     ###########################################################################
     # IJKL
-    jetbrains.webstorm                    # 2026-09-08 | JetBrains IDE Node
-    #jetbrains.clion                       # 2026-09-08 | JetBrains IDE C/C++  temporarily removed due to dependencies on unmaintained components (security issue): https://github.com/NixOS/nixpkgs/issues/590447
-    jetbrains.phpstorm                    # 2026-09-08 | JetBrains IDE PHP
-    jetbrains.rust-rover                  # 2026-10-04 | JetBrains IDE Rust
+    _.jetbrains.webstorm                    # 2026-09-08 | JetBrains IDE Node
+    #_.jetbrains.clion                       # 2026-09-08 | JetBrains IDE C/C++  temporarily removed due to dependencies on unmaintained components (security issue): https://github.com/NixOS/nixpkgs/issues/590447
+    _.jetbrains.phpstorm                    # 2026-09-08 | JetBrains IDE PHP
+    _.jetbrains.rust-rover                  # 2026-10-04 | JetBrains IDE Rust
 
     kdePackages.ark                       # 2026-10-03 | File archiver by KDE (extract options in Dolphin for .zip files)
     kdePackages.dolphin                   # 2026-09-08 | File manager
@@ -85,9 +90,9 @@ in
     kdePackages.okular                    # 2026-09-08 | PDF viewer
     kdePackages.qtimageformats            # 2026-10-04 | KDE Dolphin previews: WebP, TIFF, TGA, MNG
     kitty                                 # 2026-09-08 | Terminal emulator (backup for Ghostty)
-    krita                                 # 2026-09-08 | Digital art tool
+    _.krita                                 # 2026-09-08 | Digital art tool
 
-    libreoffice                           # 2026-09-08 | Office application suite
+    _.libreoffice                           # 2026-09-08 | Office application suite
     lshw                                  # 2026-09-08 | list hardware info, lsusb & lspci
     lutris                                # 2026-10-16 | Gaming platform for Ubisoft Connect games
     lxmenu-data                           # 2026-10-04 | lxde data, needed for mimeapps associations (few KB, menu XML + directory files)
@@ -102,7 +107,7 @@ in
 
     obsidian                              # 2026-09-08 | Note taking app
     obs-studio                            # 2026-09-08 | Screenrecording
-    openai-whisper                        # 2026-09-08 | Speach-to-Text
+    #openai-whisper                        # 2026-09-08 | Speach-to-Text
     openssl                               # 2026-09-24 | Secure communications and random hex generation
     pavucontrol                           # 2026-09-08 | PulseAudio volume control
     pciutils                              # 2026-09-08 | lsusb command for USB devices
@@ -111,10 +116,8 @@ in
     pipewire                              # 2026-09-24 | Linux audio
     playerctl                             # 2026-09-08 | Used by hyprland to control MPRIS-enabled media (spotify pause/resume)
     pnpm                                  # 2026-09-24 | parallel npm
-    prismlauncher                         # 2026-10-15 | launcher for Minecraft
+    _.prismlauncher                         # 2026-10-15 | launcher for Minecraft
     proton-vpn-cli                        # 2026-09-08 | VPN client
-    #protontricks                          # 2026-10-15 | wrapper for running Winetricks commands for Proton-enabled games
-    #pureref                               # 2026-09-08 | imageboard for art references
     python3                               # 2026-09-08 | Python interpreter
 
     ###########################################################################
@@ -123,10 +126,10 @@ in
     rofimoji                              # 2026-09-08 | Rofi clipboard & emoji list
 
     scrcpy                                # 2026-09-08 | Display & Control Android Devices
-    spotify                               # 2026-09-08 | Music streaming client
+    _.spotify                               # 2026-09-08 | Music streaming client
     sqlite                                # 2026-11-25 | Christian RDBMS SQL database tool
     starship                              # 2026-09-08 | Prompt string replacer
-    steam                                 # 2026-09-08 | PC Games
+    _.steam                                 # 2026-09-08 | PC Games
     swaynotificationcenter                # 2026-09-08 | Sway notification manager
 
     tailscale                             # 2026-10-12 | Mesh VPN built on WireGuard
@@ -140,17 +143,15 @@ in
 
     virtualbox                            # 2026-09-08 | VM management tool
     vim                                   # 2026-10-16 | Text editor
-    vlc                                   # 2026-09-08 | VLC media player
+    _.vlc                                   # 2026-09-08 | VLC media player
 
     waybar                                # 2026-09-08 | Wayland taskbar
     wine                                  # 2026-10-15 | Windows API on top of X, OpenGL, and Unix
     wl-clipboard                          # 2026-09-08 | Command-line copy/paste util (used by scripts, like whisper STT)
-    wshowkeys                             # 2026-09-08 | Keyboard input UI display
 
     xnconvert                             # 2026-09-08 | Bulk image converter
     xrandr                                # 2026-10-22 | CLI to edit x11 behavior (meant for xwayland)
 
-    #zen                                   # 2026-09-08 | Privacy centric firefox-based webbrowser # DOESN'T WORK
     zip                                   # 2026-10-30 | Compressor/archiver for creating and modifying zipfiles
   ];
 }

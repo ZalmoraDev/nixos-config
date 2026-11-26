@@ -142,10 +142,13 @@ hl.window_rule({ name = "rounded-floating", match = { float = true }, rounding =
 hl.window_rule({ name = "rounded-pseudo", match = { tag = "pseudo" }, rounding = 16 }) -- apply rounding to pseudo tagged
 
 
-hl.window_rule({ match = { class = "blender" }, float = true, size = { 1600, 1000 } })
-hl.window_rule({ match = { class = "anki" }, size = { 800, 600 } })
---hl.window_rule({ match = { class = "org.kde.dolphin" }, float = true, size = { 1600, 1000 } })
 hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, float = true, size = { 1600, 1000 } })
+hl.window_rule({ match = { class = "org.kde.dolphin" }, float = true, size = { 1600, 1000 } })
+hl.window_rule({ match = { class = "org.nomacs.ImageLounge" }, float = true, size = { 1600, 1000 } })
+
+hl.window_rule({ match = { class = "anki" }, size = { 800, 600 } })
+hl.window_rule({ match = { class = "blender" }, float = true, size = { 1600, 1000 } })
+hl.window_rule({ match = { class = "PureRef" }, float = true, size = { 1600, 1000 } })
 
 hl.window_rule({ name = "float-btop", match = { class = "shortcut.btop" }, float = true, center = true, size = { 1600, 1000 } })
 

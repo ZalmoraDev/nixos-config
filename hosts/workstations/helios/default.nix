@@ -2,12 +2,12 @@
 # region Imports
 { config, pkgs, inputs, ... }:
 {
-  imports =
-    [
+  imports = [
+      inputs.home-manager.nixosModules.home-manager # Dotfiles
+      ../../../config/root                          # Root files
+
       ./hardware-configuration.nix                  # Hardware config
       ./packages.nix                                # System packages
-      ../../../config/root                          # Root files
-      inputs.home-manager.nixosModules.home-manager # Dotfiles
     ];
 
 
@@ -46,7 +46,6 @@
   users.users."sv" = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" "docker" "plugdev" ];
-    packages = with pkgs; [];
   };
 
 
@@ -64,10 +63,8 @@
     };
   };
 
-
-
   #####################################################################################################################
-  # region Display
+  # region Desktop
   # configuration in ../../../config/root/
   services.displayManager.sddm = {
     enable = true;
@@ -106,6 +103,7 @@
 
   #####################################################################################################################
   # region GPU
+  services.xserver.videoDrivers = [ "nvidia" ];
   hardware = {
     graphics = {
       enable = true;
@@ -113,6 +111,7 @@
     };
 
     nvidia = {
+      open = true;
       modesetting.enable = true;
       powerManagement.enable = true;
 #      powerManagement.finegrained = true;
@@ -122,11 +121,8 @@
 #        intelBusId = "PCI:0:2:0";
 #        nvidiaBusId = "PCI:1:0:0";
 #      };
-
-      open = true;
     };
   };
-  services.xserver.videoDrivers = ["nvidia"];
 
 
 

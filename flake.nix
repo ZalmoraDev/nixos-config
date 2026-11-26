@@ -1,4 +1,3 @@
-# flake.nix
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
@@ -10,33 +9,25 @@
     };
   };
 
-  outputs = { self, nixpkgs, ... }@inputs:
+  # Outputs: the consumable results of this flake (NixOS host configurations).
+  outputs = { nixpkgs, ... }@inputs:
   let
-    mkHost = { path, system ? "x86_64-linux" }: nixpkgs.lib.nixosSystem {
+    mkHost = { path, system }: nixpkgs.lib.nixosSystem {
+      # Architecture this host is built for.
       inherit system;
       specialArgs = { inherit inputs; };
-      modules = [
-        path
-        {
-          nixpkgs.overlays = [
-            (final: prev: {
-              unstable = import inputs.nixpkgs-unstable {
-                system = prev.stdenv.hostPlatform.system;
-                config = prev.config;
-              };
+
+      # Host module plus the pkgs.unstable namespace from nixpkgs-unstable.
+      modules = [ path { nixpkgs.overlays = [
+            (_: prev: {
+              unstable = import inputs.nixpkgs-unstable { inherit system; config = prev.config; };
             })
-          ];
-        }
-      ];
+          ]; } ];
     };
   in {
     nixosConfigurations = {
-      helios = mkHost { path = ./hosts/workstations/helios; };
-
-      # Add these once each directory has a default.nix:
-      # hetzner  = mkHost { path = ./hosts/servers/hetzner-vps; };
-      # hyperion = mkHost { path = ./hosts/workstations/hyperion; };
-      # centos   = mkHost { path = ./hosts/vms/centos; };
+      # sudo nixos-rebuild switch --flake .#workstation-helios
+      workstation-helios = mkHost { path = ./hosts/workstations/helios; system = "x86_64-linux"; };
     };
   };
 }

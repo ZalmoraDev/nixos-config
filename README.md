@@ -11,7 +11,11 @@ opposed to writing config sytnax
 
 ## Build
 ```bash
-sudo nixos-rebuild switch --flake .#helios
+# Build
+sudo nixos-rebuild switch --flake .#workstation-helios
+
+# Update
+nix flake update; sudo nixos-rebuild switch --upgrade --flake .#workstation-helios
 ```
 
 ## 📂 Filestructure

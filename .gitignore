@@ -3,3 +3,10 @@
 *.iml
 out
 gen
+
+# All modules installed externally
+*.Appimage
+*.exe
+
+# Committed AppImage package sources
+!modules/pureref/PureRef-2.1.4_x64.Appimage
