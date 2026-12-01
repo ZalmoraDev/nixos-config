@@ -1,7 +1,10 @@
 {
+  description = "Nixos setup for building my host specific setups with stable/unstable packages.
+  Dotfiles aren't nix declared but are re-used from normal system configs. Not everything is flake based. ";
+
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05"; # '_' prefix name for `packages.nix` files
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable"; # 'U' prefix name for `packages.nix` files
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
@@ -9,9 +12,9 @@
     };
   };
 
-  # Outputs: the consumable results of this flake (NixOS host configurations).
   outputs = { nixpkgs, ... }@inputs:
   let
+    # Function naming an creating host-based builds
     mkHost = { path, system }: nixpkgs.lib.nixosSystem {
       # Architecture this host is built for.
       inherit system;

@@ -144,11 +144,12 @@ hl.window_rule({ name = "rounded-pseudo", match = { tag = "pseudo" }, rounding =
 
 hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, float = true, size = { 1600, 1000 } })
 hl.window_rule({ match = { class = "org.kde.dolphin" }, float = true, size = { 1600, 1000 } })
-hl.window_rule({ match = { class = "org.nomacs.ImageLounge" }, float = true, size = { 1600, 1000 } })
+hl.window_rule({ match = { class = "vlc" }, float = true })
+hl.window_rule({ match = { class = "org.nomacs.ImageLounge" }, float = true })
 
 hl.window_rule({ match = { class = "anki" }, size = { 800, 600 } })
-hl.window_rule({ match = { class = "blender" }, float = true, size = { 1600, 1000 } })
-hl.window_rule({ match = { class = "PureRef" }, float = true, size = { 1600, 1000 } })
+hl.window_rule({ match = { class = "blender" }, float = true , size = { 1600, 1000} })
+hl.window_rule({ match = { class = "PureRef" }, float = true })
 
 hl.window_rule({ name = "float-btop", match = { class = "shortcut.btop" }, float = true, center = true, size = { 1600, 1000 } })
 
@@ -409,6 +410,7 @@ hl.bind(super .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(super .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(super .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind(super .. " + mouse:274", hl.dsp.window.float({ action = "toggle" }))
 
 -- Laptop multimedia keys for volume and LCD brightness
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })

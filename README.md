@@ -1,5 +1,4 @@
-> [!warning]
-> CURRENTLY MIGRATING TO A FLAKE-BASED SETUP
+![](docs/workstation-helios-cover.png)
 
 The `/config/root` and `/config/home` (Home Manager) manage a hosts rootfiles and dotfiles respectively,  
 through the same path logic as with 'GNU stow', managing symlinks  
@@ -18,7 +17,7 @@ sudo nixos-rebuild switch --flake .#workstation-helios
 nix flake update; sudo nixos-rebuild switch --upgrade --flake .#workstation-helios
 ```
 
-## 📂 Filestructure
+# 📂 Filestructure
 
 ```text
 .
@@ -79,6 +78,8 @@ stow -d config/home/sv -t ~ hypr waybar        # Selection based
 ---
 
 ## 🧩 Modules
+Packages / Software not from Nix repos.  
+Like: .deb, .exe, .appimage, .flat etc.  
 WIP
 
 ---
