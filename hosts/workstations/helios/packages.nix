@@ -76,10 +76,10 @@ in
 
     ###########################################################################
     # IJKL
-    U.jetbrains.webstorm                    # 2026-09-08 |            | JetBrains IDE Node
-    #U.jetbrains.clion                    # 2026-09-08 | 2026-11-26 | JetBrains IDE C/C++  <temp removal due to deps on unmaintained components (security issue): https://github.com/NixOS/nixpkgs/issues/590447 >
-    U.jetbrains.phpstorm                    # 2026-09-08 |            | JetBrains IDE PHP
-    U.jetbrains.rust-rover                  # 2026-10-04 |            | JetBrains IDE Rust
+    _.jetbrains.webstorm                    # 2026-09-08 |            | JetBrains IDE Node
+    #_.jetbrains.clion                    # 2026-09-08 | 2026-11-26 | JetBrains IDE C/C++  <temp removal due to deps on unmaintained components (security issue): https://github.com/NixOS/nixpkgs/issues/590447 >
+    _.jetbrains.phpstorm                    # 2026-09-08 |            | JetBrains IDE PHP
+    _.jetbrains.rust-rover                  # 2026-10-04 |            | JetBrains IDE Rust
 
     _.kdePackages.ark                       # 2026-10-03 |            | File archiver by KDE (extract options in Dolphin for .zip files)
     _.kdePackages.dolphin                   # 2026-09-08 |            | File manager
