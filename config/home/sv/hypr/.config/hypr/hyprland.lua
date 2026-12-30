@@ -30,15 +30,19 @@ hl.env("XDG_MENU_PREFIX", "lxde-") -- Set XDG association to match with lxde- op
 ---- [2/7] AUTOSTART ----
 -------------------------
 hl.on("hyprland.start", function()
+    -- Daemons
     hl.exec_cmd("waybar & hyprpaper & hypridle & hyprshot & hyprsunset & hyprlock")
     hl.exec_cmd("swaync") -- Notification Daemon
     hl.exec_cmd("wl-paste --watch cliphist store") -- Save Wayland clipboard entries to cliphist
+    hl.exec_cmd("wayscriber -d")
 
+    -- Apps
     hl.exec_cmd("sleep 2; anki", { workspace = "4 silent" })
-
     hl.exec_cmd("sleep 2; brave", { workspace = "7 silent" })
     hl.exec_cmd("sleep 2; spotify", { workspace = "9 silent" })
 end)
+
+
 
 ------------------------
 ---- [3/7] MONITORS ----
@@ -46,7 +50,7 @@ end)
 local laptop_monitor = "California Institute of Technology 0x1600";
 
 local home_monitor_1 = "LG Electronics LG ULTRAGEAR 309MAHUDPQ89";
-local home_monitor_2 = "Iiyama North America PL2466H 1177004102878";
+local home_monitor_2 = "Philips Consumer Electronics Company 27E2N1500L UK02627033758";
 
 local internship_monitor_1 = "Lenovo Group Limited P27h-20 V90CBDE4";
 local internship_monitor_2 = "LG Electronics IPS235 Serial Number";
@@ -67,10 +71,10 @@ hl.monitor({
     position = "2048x0",
     scale = "1"
 })
--- Iiyama - Home
+-- Philips - Home
 hl.monitor({
     output = "desc:" .. home_monitor_2,
-    mode = "1920x1080@60.00000",
+    mode = "2560x1440@75.00",
     position = "4608x0",
     scale = "1",
     transform = 3 -- counterclockwise, right is up, left is down
@@ -106,7 +110,7 @@ hl.workspace_rule({ workspace = "3", monitor = "desc:" .. laptop_monitor, defaul
 -- Home monitor setup
 -- 1) Laptop  16:10 1440p Left,   Landscape secondary 123
 -- 2) LG      16:9  1440p Center, Landscape PRIMARY   456
--- 3) Iiyama  16:9  1080p Right,  Portrait  tertiary  789
+-- 3) Philips 16:9  1440p Right,  Portrait  tertiary  789
 local function apply_home_workspaces()
     hl.workspace_rule({ workspace = "4", monitor = "desc:" .. home_monitor_1, default = true })
     hl.workspace_rule({ workspace = "5", monitor = "desc:" .. home_monitor_1, default = true })
@@ -138,10 +142,13 @@ hl.on("monitor.added", function(monitor)
     end
 end)
 
+
+-- General
 hl.window_rule({ name = "rounded-floating", match = { float = true }, rounding = 16 }) -- apply rounding to floating
 hl.window_rule({ name = "rounded-pseudo", match = { tag = "pseudo" }, rounding = 16 }) -- apply rounding to pseudo tagged
 
 
+-- App specific
 hl.window_rule({ match = { class = "com.mitchellh.ghostty" }, float = true, size = { 1600, 1000 } })
 hl.window_rule({ match = { class = "org.kde.dolphin" }, float = true, size = { 1600, 1000 } })
 hl.window_rule({ match = { class = "vlc" }, float = true })
@@ -151,9 +158,11 @@ hl.window_rule({ match = { class = "anki" }, size = { 800, 600 } })
 hl.window_rule({ match = { class = "blender" }, float = true , size = { 1600, 1000} })
 hl.window_rule({ match = { class = "PureRef" }, float = true })
 
+hl.window_rule({ match = { class = "AnycubicSlicerNext", float = true }, stay_focused = true })
+
 hl.window_rule({ name = "float-btop", match = { class = "shortcut.btop" }, float = true, center = true, size = { 1600, 1000 } })
 
-hl.window_rule({ match = { class = "AnycubicSlicerNext", float = true }, stay_focused = true })
+
 
 local suppressMaximizeRule = hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.
@@ -163,6 +172,8 @@ local suppressMaximizeRule = hl.window_rule({
     suppress_event = "maximize"
 })
 suppressMaximizeRule:set_enabled(false)
+
+
 
 --------------------------
 ---- [5/7] APPEARANCE ----
@@ -250,6 +261,8 @@ hl.config({
     }
 })
 
+
+
 ---------------------
 ---- [6/7] INPUT ----
 ---------------------
@@ -285,6 +298,8 @@ hl.device({
     transform = 0
 })
 
+
+
 ---------------------------
 ---- [7/7] KEYBINDINGS ----
 ---------------------------
@@ -313,7 +328,8 @@ hl.bind(super .. " + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region -o $HOME/im
 hl.bind(super .. " + CTRL + S", hl.dsp.exec_cmd("hyprshot -m window -o $HOME/images/screenshots/$(date +%Y-%m)")) -- 2 entries, other is 'PRINT .. " + CTRL'
 
 -- TODO: Add custom pomodoro timer controls
-hl.bind(super .. " + D", hl.dsp.exec_cmd(""))
+hl.bind(super .. " + D", hl.dsp.exec_cmd("wayscriber --daemon-toggle"))
+hl.bind(super .. " + SHIFT + D", hl.dsp.exec_cmd("wayscriber --daemon-toggle --freeze"))
 
 hl.bind(super .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(super .. " + G", function()

@@ -44,6 +44,7 @@ in
     _.brightnessctl                         # 2026-09-08 |            | Used by hyprland to change laptop brightness
     _.btop                                  # 2026-09-08 |            | Improved top, real-time process statistics
 
+    #_.clion                                 # 2026-09-08 | 2026-11-26 | JetBrains IDE for C/C++ PACKAGE INSECURE CVE-2026-111497 & 114938
     _.cliphist                              # 2026-09-08 |            | Clipboard history
     _.cmake                                 # 2026-09-08 |            | c/c++ build configuration system
     _.contrast                              # 2026-09-08 |            | WCAG color contrast testing tool
@@ -62,8 +63,9 @@ in
     U.freecad                               # 2026-11-24 |            | General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler
 
     _.ghostty                               # 2026-09-08 |            | Terminal emulator (main)
-    _.git                                   # 2026-09-08 |            | Version control system
+    _.git                                   # 2026-09-08 |            | Git Version control system
     _.git-fame                              # 2026-09-11 |            | Git contribution statistic
+    _.git-lfs                               # 2026-22-12 |            | Git extension for versioning large files
     _.gource                                # 2026-09-11 |            | Git contribution timeline visualizer
 
     _.hyprland                              # 2026-09-08 |            | Hyprland, Tiling window manager
@@ -72,15 +74,10 @@ in
     _.hyprpaper                             # 2026-09-08 |            | Hyprland wallpaper
     _.hyprpicker                            # 2026-10-09 |            | Hyprland colorpicker
     _.hyprshot                              # 2026-09-08 |            | Hyprland screenshots
-    _.hyprsunset                            # 2026-09-08 |            | Hyprland bluelight/brightness adjustmento
+    _.hyprsunset                            # 2026-09-08 |            | Hyprland bluelight/brightness adjustment
 
     ###########################################################################
     # IJKL
-    _.jetbrains.webstorm                    # 2026-09-08 |            | JetBrains IDE Node
-    #_.jetbrains.clion                    # 2026-09-08 | 2026-11-26 | JetBrains IDE C/C++  <temp removal due to deps on unmaintained components (security issue): https://github.com/NixOS/nixpkgs/issues/590447 >
-    _.jetbrains.phpstorm                    # 2026-09-08 |            | JetBrains IDE PHP
-    _.jetbrains.rust-rover                  # 2026-10-04 |            | JetBrains IDE Rust
-
     _.kdePackages.ark                       # 2026-10-03 |            | File archiver by KDE (extract options in Dolphin for .zip files)
     _.kdePackages.dolphin                   # 2026-09-08 |            | File manager
     _.kdePackages.ffmpegthumbs              # 2026-09-24 |            | Video thumbnails (mp4, mkv, webm...)
@@ -93,6 +90,7 @@ in
     _.kdePackages.kio-extras                # 2026-09-24 |            | broader KIO previews/protocols, general polish
     _.kdePackages.okular                    # 2026-09-08 |            | PDF viewer
     _.kdePackages.qtimageformats            # 2026-10-04 |            | KDE Dolphin previews: WebP, TIFF, TGA, MNG
+    _.kicad                                 # 2026-12-14 |            | Open Source Electronics Design Automation suite
     _.kitty                                 # 2026-09-08 |            | Terminal emulator (backup for Ghostty)
     U.krita                                 # 2026-09-08 |            | Digital art tool
 
@@ -117,6 +115,7 @@ in
     _.pciutils                              # 2026-09-08 |            | lsusb command for USB devices
     _.php                                   # 2026-11-09 |            | HTML-embedded scripting language
     _.phpPackages.composer                  # 2026-10-04 |            | Dependency Manager for PHP
+    _.phpstorm                              # 2026-09-08 |            | JetBrains IDE for PHP
     _.pipewire                              # 2026-09-24 |            | Linux audio
     _.playerctl                             # 2026-09-08 |            | Used by hyprland to control MPRIS-enabled media (spotify pause/resume)
     _.pnpm                                  # 2026-09-24 |            | parallel npm
@@ -129,6 +128,7 @@ in
     _.rar                                   # 2026-11-27 |            | Utility for RAR archives
     _.rofi                                  # 2026-09-08 |            | Dynamic menu for app lauching
     _.rofimoji                              # 2026-09-08 |            | Rofi clipboard & emoji list
+    _.rust-rover                            # 2026-10-04 |            | JetBrains IDE for Rust
 
     _.scrcpy                                # 2026-09-08 |            | Display & Control Android Devices
     U.spotify                               # 2026-09-08 |            | Music streaming client
@@ -151,8 +151,10 @@ in
     U.vlc                                   # 2026-09-08 |            | VLC media player
 
     _.waybar                                # 2026-09-08 |            | Wayland taskbar
+    _.wayscriber                            # 2026-21-12 |            | ZoomIt-like screen annotation tool for Wayland compositors, written in Rust
+    _.webstorm                              # 2026-09-08 |            | JetBrains IDE for JS runtimes (node)
     _.wev                                   # 2026-11-30 |            | Wayland event viewer
-    _.wine                                  # 2026-10-15 |            | Windows API on top of X, OpenGL, and Unix
+    _.wine64                                # 2026-12-19 |            | Windows API on top of X, OpenGL, and Unix
     _.wl-clipboard                          # 2026-09-08 |            | Command-line copy/paste util (used by scripts, like whisper STT)
 
     _.xnconvert                             # 2026-09-08 |            | Bulk image converter

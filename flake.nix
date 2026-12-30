@@ -3,15 +3,16 @@
   Dotfiles aren't nix declared but are re-used from normal system configs. Not everything is flake based. ";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05"; # '_' prefix name for `packages.nix` files
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11"; # '_' prefix name for `packages.nix` files
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable"; # 'U' prefix name for `packages.nix` files
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
+# TODO: Research & document this @inputs syntax logic
   outputs = { nixpkgs, ... }@inputs:
   let
     # Function naming an creating host-based builds

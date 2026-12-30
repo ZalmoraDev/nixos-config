@@ -28,7 +28,7 @@ alias nano='nano -ET4 -i'
 alias cdn='cd /etc/nixos'
 
 alias nrs='sudo nixos-rebuild switch --flake .#workstation-helios'
-alias nru='nix flake update; sudo nixos-rebuild switch --upgrade --flake .#workstation-helios'
+alias nru='nix flake update; sudo nixos-rebuild switch --flake .#workstation-helios'
 
 # ls
 alias ls='ls --color=auto'

@@ -133,7 +133,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true; # PulseAudio support, needed for Kate among others
-    jack.enable = true;     # optional, for JACK host in Audacity
   };
 
   services.udisks2.enable = true; # Required by Dolphin to show mounted devices
