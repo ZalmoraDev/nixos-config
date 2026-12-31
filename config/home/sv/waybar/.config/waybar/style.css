@@ -34,19 +34,40 @@ window#waybar {
 /* WORKSPACE TABS */
 /* -------------- */
 
-#workspaces button {
+/* Direct children only: with workspace-taskbar enabled Waybar nests window
+   buttons (button.taskbar-window) inside each workspace button. */
+#workspaces > button {
     padding: 0 3px;
     margin: 0 3px 0 0;
     border-style: solid;
     border-width: 0 0 1px 0;
 }
 
-#workspaces button.empty {
+#workspaces > button.empty {
     min-width: 0px;
 }
 
+/* Window icons inside a workspace are buttons too, but must not pick up the
+   workspace button styling above (padding, borders, red/green/blue colors). */
+#workspaces .taskbar-window {
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+    border: none;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+}
+
+#workspaces .taskbar-window:hover,
+#workspaces .taskbar-window.active {
+    background-color: transparent;
+    background-image: none;
+}
+
 /* Shared urgent animation properties */
-#workspaces button:nth-child(n+1):nth-child(-n+10).urgent {
+#workspaces > button:nth-child(n+1):nth-child(-n+10).urgent {
     animation-name: blink;
     animation-duration: 0.4s;
     animation-timing-function: steps(12);
@@ -55,62 +76,62 @@ window#waybar {
 }
 
 /* (1/3) RED 0-3, Primary Screen */
-#workspaces button:nth-child(n+1):nth-child(-n+3) {
+#workspaces > button:nth-child(n+1):nth-child(-n+3) {
     border-color: rgba(252, 0, 54, 0.5);
 }
 
-#workspaces button:nth-child(n+1):nth-child(-n+3):hover {
+#workspaces > button:nth-child(n+1):nth-child(-n+3):hover {
     background: rgba(252, 0, 54, 0.3);
 }
 
-#workspaces button:nth-child(n+1):nth-child(-n+3).active {
+#workspaces > button:nth-child(n+1):nth-child(-n+3).active {
     border-width: 0 0 2px 0;
     border-color: rgba(252, 0, 54, 1);
 }
 
-#workspaces button:nth-child(n+1):nth-child(-n+3).urgent {
+#workspaces > button:nth-child(n+1):nth-child(-n+3).urgent {
     background-color: rgba(252, 0, 54, 0.6);
 }
 
 
 /* (2/3) GREEN 4-6, Secondary Screen */
-#workspaces button:nth-child(n+4):nth-child(-n+6) {
+#workspaces > button:nth-child(n+4):nth-child(-n+6) {
     border-color: rgba(75, 225, 93, 0.5);
 }
 
-#workspaces button:nth-child(n+4):nth-child(-n+6):hover {
+#workspaces > button:nth-child(n+4):nth-child(-n+6):hover {
     background: rgba(75, 225, 93, 0.3);
 }
 
-#workspaces button:nth-child(n+4):nth-child(-n+6).active {
+#workspaces > button:nth-child(n+4):nth-child(-n+6).active {
     border-width: 0 0 2px 0;
     border-color: rgba(75, 225, 93, 1);
 }
 
-#workspaces button:nth-child(n+4):nth-child(-n+6).urgent {
+#workspaces > button:nth-child(n+4):nth-child(-n+6).urgent {
     background-color: rgba(75, 225, 93, 0.6);
 }
 
 
 /* (3/3) BLUE 7-9, Tertiary Screen */
-#workspaces button:nth-child(n+7):nth-child(-n+9) {
+#workspaces > button:nth-child(n+7):nth-child(-n+9) {
     border-color: rgba(73, 174, 255, 0.5);
 }
 
-#workspaces button:nth-child(n+7):nth-child(-n+9):hover {
+#workspaces > button:nth-child(n+7):nth-child(-n+9):hover {
     background: rgba(73, 174, 255, 0.3);
 }
 
-#workspaces button:nth-child(n+7):nth-child(-n+9).active {
+#workspaces > button:nth-child(n+7):nth-child(-n+9).active {
     border-width: 0 0 2px 0;
     border-color: rgba(73, 174, 255, 1);
 }
 
-#workspaces button:nth-child(n+7):nth-child(-n+9).urgent0 {
+#workspaces > button:nth-child(n+7):nth-child(-n+9).urgent {
     background-color: rgba(73, 174, 255, 0.6);
 }
 
-#workspaces button:last-child {
+#workspaces > button:last-child {
     margin: 0px;
 }
 
